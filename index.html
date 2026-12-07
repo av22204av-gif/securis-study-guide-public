@@ -43,7 +43,7 @@ nav.side{background:var(--bell);border-right:1px solid var(--line);padding:18px 
 .side a.active .num{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
 .side .done .num{background:var(--whale);color:#fff;border-color:var(--whale)}
 .side .badge{margin-left:auto;background:var(--yellow);color:#000;border-radius:10px;font-size:.72rem;padding:1px 7px;font-weight:700}
-main{padding:28px clamp(16px,4vw,48px) 80px;max-width:980px;width:100%}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:980px;width:100%;min-width:0}
 /* hero */
 .hero{background:var(--whale);color:#fff;border-radius:14px;padding:28px;position:relative;overflow:hidden;margin-bottom:22px}
 .hero::before{content:"";position:absolute;left:0;top:0;width:8px;height:56px;background:var(--yellow)}
@@ -62,7 +62,7 @@ main{padding:28px clamp(16px,4vw,48px) 80px;max-width:980px;width:100%}
 .g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 .card.quiet{background:var(--bell);box-shadow:none;border-color:transparent}
-.stat{font-size:1.9rem;font-weight:700;color:var(--whale);line-height:1}
+.stat{font-size:1.9rem;font-weight:700;color:var(--whale);line-height:1;overflow-wrap:anywhere}
 .stat-l{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
 .stat.y{background:var(--yellow);color:#000;display:inline-block;padding:4px 10px;border-radius:6px}
 /* module */
@@ -299,6 +299,21 @@ body.playing .fab{bottom:110px}
   .gl{grid-template-columns:1fr}
   .gl dt{border-bottom:0;padding-bottom:0}
   .brand img.logo{height:34px}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .match-row{grid-template-columns:minmax(0,1fr) 28px}
+  .match-row select{min-width:0;width:100%}
+  body.playing main{padding-bottom:190px}
+}
+/* phones */
+@media (max-width:600px){
+  .topbar{padding:8px 12px;gap:10px}
+  .brand img.logo{height:30px;margin:2px 0}
+  .prog-mini{display:none}
+  .fab,body.playing .fab{top:14px;bottom:auto;right:12px;padding:7px 11px;font-size:.8rem;box-shadow:none}
+  .btn.sm{padding:6px 11px}
+  .listen.sm{padding:6px 12px}
+  .hero{padding:22px 18px}
+  h1{font-size:1.7rem}
 }
 @media print{.topbar,nav.side,.fab{display:none}.shell{display:block}}
 </style>
@@ -1625,7 +1640,8 @@ document.addEventListener('mouseup',e=>{
 });
 selBtn.onclick=()=>{selBtn.style.display='none';openAsk({ctx:selInfo.ctx,quote:selInfo.quote,text:''});};
 $('#fab').onclick=()=>{const h=$('#main h1');openAsk({ctx:h?h.textContent:''});};
-$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+$('#menuBtn').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open');};
+document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target)&&!e.target.closest('#menuBtn'))s.classList.remove('open');});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const id=a.getAttribute('href').slice(1);if(!id)return;
