@@ -739,6 +739,7 @@ w:`<div class="tier-label">Working knowledge: the pieces that wrap around every 
 <tr><td>Value back</td><td>Secure Value Recovery (wipe, refurbish, resell; 99.3% positive eBay rating), only when reuse is permitted.</td></tr></table></div>`,
 d:``,
 ask:[]},
+
 {t:'Triple Check',
 q:`<p>The biggest failure in ITAD is a <b>missed data-bearing device</b>. Triple Check assumes errors happen and is designed to catch them: [S]</p>
 <ol class="tight"><li><b>Job site verification:</b> the client confirms drives are removed; Securis documents it. (A starting point, not a control.)</li>
@@ -773,6 +774,7 @@ quiz:[
 {q:'Check 3 of Triple Check is...',o:['Client sign-off','Physical inspection','Software validation with Blancco','Truck GPS tracking'],a:2,why:'A power-on software check that stops processing if a drive is detected.'},
 {q:'The government is buying destruction of 500 drives it already removed and inventoried. How should you describe Triple Check?',o:['As equipment-level drive discovery','As receipt verification, processing verification and final reconciliation','Don\'t mention verification','As a 99% guarantee'],a:1,why:'Match the scope; don\'t imply discovery work they didn\'t buy.'},
 {q:'What should a Certificate of Destruction include?',o:['Only a signature','Serials or quantities, method, date, location and signatures','Just the invoice number','Photos only'],a:1,why:'A CoD ties what was destroyed to how, when, where and by whom.'},
+{q:'Which GSA SIN covers recycling of universal waste such as batteries, cell phones and CRTs?',o:['561990 Document Destruction','562112 Hazardous Waste Disposal Services','OLM','54151S IT Professional Services'],a:1,why:'562112 covers universal waste recycling, reuse assessments, inventory, destruction and disposal of federal personal property.'},
 {q:'Best way to state accuracy in a federal proposal?',o:['Guaranteed 100%','"Company-reported inventory accuracy above 99%"','"Perfect accuracy"','Don\'t mention it'],a:1,why:'It\'s company-reported, not a contractual guarantee.'}
 ],
 cards:[
@@ -781,6 +783,8 @@ cards:[
 {f:'DriveSnap AI',b:'Scans labels, extracts serials, archives a photo of every drive before destruction.'},
 {f:'86 missed drives',b:'Financial client believed 8 cabinets were empty: 72 SSDs + 14 HDDs found (~15%).'},
 {f:'Securis locations',b:'Chantilly (HQ), Norfolk, Henrico/Richmond, Greensboro NC + nationwide mobile.'},
+{f:'SIN 562112',b:'GSA Hazardous Waste Disposal Services: universal waste (batteries, cell phones, CRTs) recycling, reuse assessments, inventory, destruction and disposal. Closest GSA fit for bulk e-scrap work.'},
+{f:'Adding work to a GSA schedule',b:'Add pricing lines under SINs you already hold first; add new SINs only where the scope truly differs. A CO checks scope fit, project experience, fair and reasonable pricing, and licenses.'},
 {f:'Claims to avoid',b:'NSA-approved company; 100% risk elimination; R2v3 everywhere; guaranteed 99%; paper NAID AAA.'}
 ]},
 
@@ -949,6 +953,10 @@ const GLOSSARY=[
 ['SCLS','Service Contract Labor Standards (formerly Service Contract Act); ties labor to wage determinations.'],
 ['SERI','Sustainable Electronics Recycling International, owner of R2.'],
 ['SIN 561990','GSA Special Item Number Securis uses for media destruction services.'],
+['SIN 561210FAC','GSA Facilities Maintenance and Management SIN: operation and maintenance of federal facilities, including waste management and recycling.'],
+['SIN 562112','GSA Hazardous Waste Disposal Services SIN, including recycling of universal waste such as batteries, cell phones and CRTs.'],
+['SIN ANCILLARY','GSA SIN for routine support supplies and services tied to items on the schedule (e.g., transport, packaging).'],
+['Universal waste','EPA category for common hazardous wastes with streamlined rules: batteries, certain lamps, mercury devices, pesticides.'],
 ['SSD','Solid-state drive: NAND flash, no magnetic storage.'],
 ['Triple Check','Securis\'s three-layer verification: job site, physical inspection, software validation.'],
 ['UEI','Unique Entity ID in SAM.gov. Replaced DUNS.'],
@@ -1009,7 +1017,10 @@ const TERMS=[
 ['Endorsement','A specific category on a NAID AAA certificate (for example mobile SSD destruction, plant HDD destruction).','The specific license classes on a driver\'s license.','Proposals should match the endorsement to the scope.'],
 ['R2v3','SERI\'s Responsible Recycling certification for electronics: environmental handling, data security and downstream vendor control.','Fair-trade label for e-waste.','Securis Chantilly is R2v3 certified.'],
 ['Downstream vendor','Any company that receives material after Securis (smelters, plastics recyclers, refurbishers). R2v3 requires vetting them.','The next link in the supply chain.','"Where does it go after you?" is a common buyer question.'],
-['DoD 5220.22-M','Old DoD manual whose "3-pass" overwrite is still quoted in solicitations. Cancelled; superseded by 32 CFR Part 117 and NIST 800-88.','An expired recipe people still quote.','Meet the intent, cite current standards, ask a clarifying question.']]},
+['DoD 5220.22-M','Old DoD manual whose "3-pass" overwrite is still quoted in solicitations. Cancelled; superseded by 32 CFR Part 117 and NIST 800-88.','An expired recipe people still quote.','Meet the intent, cite current standards, ask a clarifying question.'],
+['Universal waste','A federal (EPA) category for common hazardous wastes with simpler handling rules: batteries, certain lamps, mercury devices and pesticides. GSA also groups cell phones and CRTs with it for disposal services.','Hazardous, but common enough to get a streamlined rulebook.','Batteries pulled from laptops, phones and drones. They must come out before bulk shredding.'],
+['SIN 562112','GSA MAS Special Item Number for Hazardous Waste Disposal Services. Covers management and recycling of universal waste (e.g., batteries, cell phones, CRTs), reuse assessments, inventory, destruction and disposal of federal personal property.','The GSA aisle for hazardous and universal waste.','The closest GSA category for bulk e-scrap and battery disposal work.'],
+['SIN ANCILLARY','GSA MAS Special Item Number for routine support supplies and services tied to items on the schedule. It can\'t be the main purpose of an order.','The extras you add to the main order.','Transport, packaging, sealed containers and witnessing travel that support a destruction order.']]},
 {cat:'Process and evidence',icon:'📋',intro:'How a job runs and what the customer receives. Compliance lives here.',items:[
 ['ITAD','IT Asset Disposition: the secure, documented and responsible retirement of IT equipment.','Moving out, but for data.','Securis\'s core business category.'],
 ['Decommissioning','Shutting down and removing IT equipment, often a whole server room or data center.','Closing a store and emptying the shelves.','High-value projects with the highest risk of missed drives.'],
@@ -1080,6 +1091,9 @@ const SEC_LINK={
 'Endorsement':'Match Securis\'s endorsements (mobile + plant: micro-media, HDD, non-paper, SSD) to the scope of each RFQ. Paper shredding is not covered.',
 'R2v3':'Certified at <b>Chantilly, VA</b> only. Don\'t extend it to Norfolk, Richmond or Greensboro.',
 'Downstream vendor':'Securis\'s R2v3 scope includes downstream management. Securis guidance: provide downstream receipts or manifests when the scope and waste stream require them.',
+'Universal waste':'Batteries are removed before bulk electronics go through Securis\'s <b>UNTHA XR mobil-e</b>. How batteries are handled and documented is a good Operations question. [?]',
+'SIN 562112':'Securis holds SIN <b>561990</b> today. 562112 is the closest GSA fit for bulk e-scrap and battery disposal with the UNTHA XR mobil-e. [S]',
+'SIN ANCILLARY':'Would let Securis price escorted transport, packaging, sealed containers and witnessing travel as support lines on destruction orders. [S]',
 'DoD 5220.22-M':'When an RFQ cites it, Securis responds with NIST SP 800-88 Rev. 2 and asks a clarifying question rather than promising a "3-pass" wipe.',
 'ITAD':'Securis\'s three service lines: data destruction (the foundation), full-lifecycle ITAD, and Secure Value Recovery.',
 'Decommissioning':'The "data-center / site retirement" lane: asset identification, pack-out, de-rack, media removal and logistics. Proof: the 86-drive financial client.',
@@ -1620,7 +1634,7 @@ const Voice=(()=>{
      .replace(/\bCoDs\b/g,'C O Ds').replace(/\bCoD\b/g,'C O D').replace(/\bCoR\b/g,'C O R').replace(/\bITAD\b/g,'eye-tad').replace(/\bNAID AAA\b/g,'NAID triple A').replace(/\bAAA\b/g,'triple A')
      .replace(/\bR2v3\b/g,'R2 version 3').replace(/\bSP 800-(\d+)/g,'S P 800 $1').replace(/\bM\.2\b/g,'M dot 2').replace(/\bSOW\b/g,'S O W').replace(/\bPWS\b/g,'P W S').replace(/\bISSO\b/g,'I S S O')
      .replace(/\bHAMR\b/g,'hammer').replace(/\bMAMR\b/g,'mammer').replace(/\bLPTA\b/g,'L P T A').replace(/\bCFR\b/g,'C F R').replace(/\bGS-03F-0068V\b/g,'G S zero 3 F, zero zero 6 8 V')
-     .replace(/\bSATADOMs?\b/g,'sata dom').replace(/\bmobil-e\b/g,'mobile E').replace(/\bUNTHA\b/g,'Oon-ta').replace(/\bWEEE\b/g,'wee').replace(/\bdB\(A\)/g,'decibels').replace(/\bkW\b/g,'kilowatts').replace(/(\d)\s?mm\b/g,'$1 millimeters').replace(/\bPII\b/g,'P I I').replace(/\bJHA\/AHA\b/g,'J H A or A H A').replace(/\//g,' or ').trim();
+     .replace(/\bSATADOMs?\b/g,'sata dom').replace(/\bmobil-e\b/g,'mobile E').replace(/\b(5\d{4}[0-9S])(FAC)?\b/g,(m,a,b)=>a.split('').join(' ')+(b?' F A C':'')).replace(/\bANCILLARY\b/g,'ancillary').replace(/\bCRTs\b/g,'C R Ts').replace(/\bCFLs\b/g,'C F Ls').replace(/\bSINs\b/g,'sins').replace(/\bSIN\b/g,'sin').replace(/\bEPA\b/g,'E P A').replace(/\bUAS\b/g,'U A S').replace(/\bUNTHA\b/g,'Oon-ta').replace(/\bWEEE\b/g,'wee').replace(/\bdB\(A\)/g,'decibels').replace(/\bkW\b/g,'kilowatts').replace(/(\d)\s?mm\b/g,'$1 millimeters').replace(/\bPII\b/g,'P I I').replace(/\bJHA\/AHA\b/g,'J H A or A H A').replace(/\//g,' or ').trim();
   }
   function chunk(t){const s=t.match(/[^.!?]+[.!?]+["”']?|[^.!?]+$/g)||[t];const out=[];let cur='';s.forEach(x=>{if((cur+x).length>220&&cur){out.push(cur.trim());cur='';}cur+=x;});if(cur.trim())out.push(cur.trim());return out;}
   function visible(el){return el.checkVisibility?el.checkVisibility():el.offsetParent!==null;}
